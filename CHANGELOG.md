@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0 — 2026-12-13
+
+- New generic snippets: `upw` (update ... set ... where), `iv` (insert ... values), `nex` (not exists subquery), `refc` (references ... on delete cascade), `dtn` (date_trunc of now), `ago` (now() minus an interval), `dfn` (drop function if exists).
+
 ## 1.3.0 — 2026-12-13
 
 - New generic snippet: `inx` (insert ... select ... where not exists: inserts a row only if the table has none yet, so a migration can re-run).

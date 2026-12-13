@@ -56,6 +56,7 @@ window.__supabaseSqlSnippets = {
   // --- extensions ----------------------------------------------------------
   aes: ["alter extension ${1:name} set schema ${2:extensions};"],
   dei: ["drop extension if exists ${1:name};"],
+  dfn: ["drop function if exists ${1:name}();"],
 
   // --- data ----------------------------------------------------------------
   ups: [
@@ -84,6 +85,7 @@ window.__supabaseSqlSnippets = {
   fk: ["foreign key (${1:col}) references ${2:table} (${3:id})"],
   nn: ["not null"],
   ref: ["references ${1:table} (${2:id})"],
+  refc: ["references ${1:table} on delete cascade"],
   df: ["default ${1}"],
   uq: ["unique"],
 
@@ -100,11 +102,16 @@ window.__supabaseSqlSnippets = {
   cte: ["with ${1:x} as (", "  $0", ")"],
   ret: ["returning ${0:*}"],
   ocn: ["on conflict do nothing"],
+  dtn: ["date_trunc('${1}', now())"],
+  ago: ["now() - interval '${1}'"],
   sf: ["select ${1:*} from ${2:table};"],
   sfw: ["select ${1:*} from ${2:table} where ${0};"],
   dfw: ["delete from ${1:table} where ${0};"],
+  upw: ["update ${1:table} set ${2} where ${0};"],
   ii: ["insert into ${1:table} (${2:cols}) values (${0});"],
   inx: ["insert into ${1:table} select ${2:values} where not exists (select from ${3:table});"],
+  iv: ["insert into ${1:table} values (${0})"],
+  nex: ["not exists (select from ${1:table} where ${2})"],
   ij: ["inner join ${1:table} on ${0}"],
   lj: ["left join ${1:table} on ${0}"],
   gb: ["group by ${0}"],

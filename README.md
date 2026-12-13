@@ -101,7 +101,9 @@ edited together.
 | `sf` | `select * from table;` |
 | `sfw` | `select * from table where …;` |
 | `dfw` | `delete from table where …;` |
+| `upw` | `update table set … where …;` |
 | `ii` | `insert into table (cols) values (…);` |
+| `iv` | `insert into table values (…)` |
 | `inx` | `insert into table select … where not exists (select from table);` (insert once, safe to re-run) |
 | `ij` | `inner join table on …` |
 | `lj` | `left join table on …` |
@@ -110,6 +112,11 @@ edited together.
 | `cte` | `with x as ( … )` |
 | `ret` | `returning *` |
 | `ocn` | `on conflict do nothing` |
+| `nex` | `not exists (select from table where …)` |
+| `refc` | `references table on delete cascade` |
+| `dtn` | `date_trunc('…', now())` |
+| `ago` | `now() - interval '…'` |
+| `dfn` | `drop function if exists name();` |
 
 ## Adding or changing snippets
 
