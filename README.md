@@ -31,7 +31,8 @@ content scripts).
 | **Esc** | Leave the snippet |
 
 If the word before the cursor isn't a snippet prefix, Tab behaves normally (indent, accept
-autocomplete). Placeholders that share a number (for example the loop variable in `doloop`) are
+autocomplete). Prefixes don't expand inside a `'...'` string, after `--`, after a dot or `$`, or with
+a selection or several cursors. One **Command Z** undoes an expansion and brings the prefix back. Placeholders that share a number (for example the loop variable in `doloop`) are
 edited together.
 
 ## Snippet reference
@@ -72,10 +73,12 @@ edited together.
 |---|---|
 | `ups` | `insert into table as s (cols) values (…) on conflict (cols) do update set …;` |
 
-### Migration header
+### Security and indexes
 | Prefix | Expands to |
 |---|---|
-| `hdr` | `-- DEBT:` / `-- ORDER:` / `-- DEFERRED:` |
+| `rls` | `alter table public.table enable row level security;` |
+| `pol` | `create policy "name" on public.table for select to anon, authenticated using (true);` |
+| `cidx` | `create index if not exists name on table (col);` |
 
 ### Tables and keywords
 | Prefix | Expands to |
@@ -100,6 +103,9 @@ edited together.
 | `lj` | `left join table on …` |
 | `gb` | `group by …` |
 | `ob` | `order by …` |
+| `cte` | `with x as ( … )` |
+| `ret` | `returning *` |
+| `ocn` | `on conflict do nothing` |
 
 ## Adding or changing snippets
 
@@ -131,16 +137,16 @@ Monaco handles it. When the word before the cursor matches a prefix, it removes 
 inserts the snippet through Monaco's snippet controller, which provides the tab stops.
 
 It does nothing when text is selected or a snippet is already active, so Tab still moves between
-placeholders. If `window.monaco` is ever unreachable (for example after a Supabase change), it
-falls back to copying the snippet to the clipboard and shows a notice.
+placeholders. If `window.monaco` is ever unreachable (for example after a Supabase change), Tab
+behaves normally and the console explains why. There is deliberately no clipboard fallback.
 
 ## Troubleshooting
 
 - **Nothing happens:** open DevTools → Console on the Supabase page and look for
   `[SQL Snippets] loaded N snippets`. If it's missing, check the extension is enabled and the URL
   is under `supabase.com/dashboard/`.
-- **"Editor API not found" notice:** Supabase no longer exposes `window.monaco`; the snippet is on
-  your clipboard as a fallback.
+- **Prefix stays as typed:** check the console for `snippet controller not found`; Supabase may no
+  longer expose `window.monaco`.
 - **A snippet inserts literal `${1:…}` text:** the snippet controller wasn't available; check the
   console for errors.
 

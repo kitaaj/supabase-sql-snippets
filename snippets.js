@@ -63,9 +63,6 @@ window.__supabaseSqlSnippets = {
     "do update set ${0};",
   ],
 
-  // --- migration header ----------------------------------------------------
-  hdr: ["-- DEBT: ${1}", "-- ORDER: ${2}", "-- DEFERRED: ${0}"],
-
   // --- tables & keywords ---------------------------------------------------
   ct: [
     "create table if not exists ${1:public}.${2:name} (",
@@ -87,7 +84,19 @@ window.__supabaseSqlSnippets = {
   df: ["default ${1}"],
   uq: ["unique"],
 
+  // --- security & indexes --------------------------------------------------
+  rls: ["alter table ${1:public.table} enable row level security;"],
+  pol: [
+    "create policy \"${1:name}\" on ${2:public.table}",
+    "for ${3:select} to ${4:anon, authenticated}",
+    "using (${0:true});",
+  ],
+  cidx: ["create index if not exists ${1:name} on ${2:table} (${0:col});"],
+
   // --- queries -------------------------------------------------------------
+  cte: ["with ${1:x} as (", "  $0", ")"],
+  ret: ["returning ${0:*}"],
+  ocn: ["on conflict do nothing"],
   sf: ["select ${1:*} from ${2:table};"],
   sfw: ["select ${1:*} from ${2:table} where ${0};"],
   ii: ["insert into ${1:table} (${2:cols}) values (${0});"],
