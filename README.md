@@ -1,0 +1,154 @@
+# Supabase SQL Snippets
+
+A small personal Chrome extension that adds tab-stop snippets to the **Supabase web SQL editor**.
+Type a prefix, press **Tab**, and it expands into lowercase Postgres SQL, with placeholders you
+Tab through.
+
+- Runs only on `https://supabase.com/dashboard/*`
+- Requests **no** extension permissions, makes no network requests, stores nothing
+- Snippets live in one plain file (`snippets.js`) that you edit yourself
+
+Why it exists: macOS text replacements and desktop-editor snippets (Zed, VS Code) don't reach the
+browser-based Supabase editor, and the editor itself has no user-defined snippets.
+
+## Install
+
+1. Clone or download this repository.
+2. Open `chrome://extensions` and turn on **Developer mode** (top right).
+3. Click **Load unpacked** and choose the repository folder.
+4. Reload any open Supabase tab.
+
+Works in Chromium browsers (Chrome, Edge, Brave, Arc). Requires Chrome 111+ (for `"world": "MAIN"`
+content scripts).
+
+## Use
+
+| Key | Action |
+|---|---|
+| prefix + **Tab** | Expand the snippet |
+| **Tab** / **Shift+Tab** | Next / previous placeholder |
+| type | Replace the selected placeholder |
+| **Esc** | Leave the snippet |
+
+If the word before the cursor isn't a snippet prefix, Tab behaves normally (indent, accept
+autocomplete). Placeholders that share a number (for example the loop variable in `doloop`) are
+edited together.
+
+## Snippet reference
+
+### Transactions and functions
+| Prefix | Expands to |
+|---|---|
+| `tx` | `begin;` … `commit;` |
+| `cof` | `create or replace function public.name(args)` / `returns void language plpgsql` / `security invoker set search_path = ''` / `as $$ begin … end $$;` |
+| `cofs` | `create or replace function public.name(args)` / `returns void language sql` / `security invoker set search_path = ''` / `as $$ select $$;` |
+| `sdef` | `security definer set search_path = ''` |
+| `sinv` | `security invoker set search_path = ''` |
+| `afsp` | `alter function public.name(args) set search_path = public, extensions, pg_temp;` |
+
+### PL/pgSQL blocks
+| Prefix | Expands to |
+|---|---|
+| `doloop` | `do $$ declare f text; begin foreach f in array array[…] loop … end loop; end $$;` |
+| `exf` | `execute format('%I', …);` |
+| `ifex` | `if exists (select 1 from …) then … end if;` |
+
+### Grants and schemas
+| Prefix | Expands to |
+|---|---|
+| `revx` | `revoke execute on function name(args) from public;` |
+| `grx` | `grant execute on function name(args) to anon, authenticated, service_role;` |
+| `gru` | `grant usage on schema private to anon, authenticated, service_role;` |
+| `csn` | `create schema if not exists private;` |
+
+### Extensions
+| Prefix | Expands to |
+|---|---|
+| `aes` | `alter extension name set schema extensions;` |
+| `dei` | `drop extension if exists name;` |
+
+### Data
+| Prefix | Expands to |
+|---|---|
+| `ups` | `insert into table as s (cols) values (…) on conflict (cols) do update set …;` |
+
+### Migration header
+| Prefix | Expands to |
+|---|---|
+| `hdr` | `-- DEBT:` / `-- ORDER:` / `-- DEFERRED:` |
+
+### Tables and keywords
+| Prefix | Expands to |
+|---|---|
+| `ct` | `create table if not exists public.name ( id bigint generated always as identity primary key, … );` |
+| `cti` | `create table public.name ( id bigint generated always as identity primary key, … );` |
+| `at` | `alter table table add column col type;` |
+| `pk` | `primary key` |
+| `fk` | `foreign key (col) references table (id)` |
+| `nn` | `not null` |
+| `ref` | `references table (id)` |
+| `df` | `default …` |
+| `uq` | `unique` |
+
+### Queries
+| Prefix | Expands to |
+|---|---|
+| `sf` | `select * from table;` |
+| `sfw` | `select * from table where …;` |
+| `ii` | `insert into table (cols) values (…);` |
+| `ij` | `inner join table on …` |
+| `lj` | `left join table on …` |
+| `gb` | `group by …` |
+| `ob` | `order by …` |
+
+## Adding or changing snippets
+
+Edit `snippets.js`. Each entry is a prefix mapped to a list of lines:
+
+```js
+rls: ["alter table ${1:public.table} enable row level security;"],
+```
+
+Body syntax (Monaco / VS Code snippet format):
+
+| Syntax | Meaning |
+|---|---|
+| `${1:text}` | Tab stop 1 with placeholder `text` |
+| `${1}` or `$1` | Empty tab stop |
+| `$0` | Final cursor position |
+| `\\$` | A literal `$` — so Postgres `$$` is written `\\$\\$` |
+
+Prefixes must be word characters (`a-z`, `0-9`, `_`) and are case-sensitive.
+
+Then click the reload icon on the extension's card in `chrome://extensions` and refresh the
+Supabase tab.
+
+## How it works
+
+`content.js` runs in the page's own JavaScript context (`"world": "MAIN"`) so it can reach the
+Monaco editor that Supabase uses (`window.monaco`). It listens for Tab in the capture phase, before
+Monaco handles it. When the word before the cursor matches a prefix, it removes the word and
+inserts the snippet through Monaco's snippet controller, which provides the tab stops.
+
+It does nothing when text is selected or a snippet is already active, so Tab still moves between
+placeholders. If `window.monaco` is ever unreachable (for example after a Supabase change), it
+falls back to copying the snippet to the clipboard and shows a notice.
+
+## Troubleshooting
+
+- **Nothing happens:** open DevTools → Console on the Supabase page and look for
+  `[SQL Snippets] loaded N snippets`. If it's missing, check the extension is enabled and the URL
+  is under `supabase.com/dashboard/`.
+- **"Editor API not found" notice:** Supabase no longer exposes `window.monaco`; the snippet is on
+  your clipboard as a fallback.
+- **A snippet inserts literal `${1:…}` text:** the snippet controller wasn't available; check the
+  console for errors.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `manifest.json` | Extension manifest (MV3), limited to the Supabase dashboard |
+| `snippets.js` | The snippet definitions |
+| `content.js` | Tab handling and expansion |
+| `CHANGELOG.md` | Version history |
