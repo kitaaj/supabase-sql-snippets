@@ -42,7 +42,8 @@ edited together.
 |---|---|
 | `tx` | `begin;` … `commit;` |
 | `cof` | `create or replace function public.name(args)` / `returns void language plpgsql` / `security invoker set search_path = ''` / `as $$ begin … end $$;` |
-| `cofs` | `create or replace function public.name(args)` / `returns void language sql` / `security invoker set search_path = ''` / `as $$ select $$;` |
+| `cofd` | like `cof`, plus a `declare` block; the cursor ends in the declare block |
+| `cofs` | `create or replace function public.name(args)` / `returns void language sql …` / `security invoker set search_path = ''` / `as $$ select $$;` |
 | `sdef` | `security definer set search_path = ''` |
 | `sinv` | `security invoker set search_path = ''` |
 | `afsp` | `alter function public.name(args) set search_path = public, extensions, pg_temp;` |
@@ -59,6 +60,7 @@ edited together.
 | Prefix | Expands to |
 |---|---|
 | `revx` | `revoke execute on function name(args) from public;` |
+| `reva` | `revoke all on table from public, anon, authenticated;` |
 | `grx` | `grant execute on function name(args) to anon, authenticated, service_role;` |
 | `gru` | `grant usage on schema private to anon, authenticated, service_role;` |
 | `csn` | `create schema if not exists private;` |
@@ -73,6 +75,7 @@ edited together.
 | Prefix | Expands to |
 |---|---|
 | `ups` | `insert into table as s (cols) values (…) on conflict (cols) do update set …;` |
+| `upss` | `insert into table as s (cols) select … on conflict (cols) do update set …;` |
 
 ### Security and indexes
 | Prefix | Expands to |

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 — 2026-12-13
+
+- New generic snippets: `cofd` (plpgsql function with a declare block; the cursor ends in the declare block), `upss` (upsert from a select), `reva` (revoke all on a table from the API roles).
+- `cofs` has a new blank after `language sql` for a volatility keyword (`immutable`, `stable`); Tab skips it.
+
 ## 1.4.0 — 2026-12-13
 
 - New generic snippets: `upw` (update ... set ... where), `iv` (insert ... values), `nex` (not exists subquery), `refc` (references ... on delete cascade), `dtn` (date_trunc of now), `ago` (now() minus an interval), `dfn` (drop function if exists).

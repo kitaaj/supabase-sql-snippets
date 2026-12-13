@@ -20,9 +20,20 @@ window.__supabaseSqlSnippets = {
     "end \\$\\$;",
   ],
 
+  cofd: [
+    "create or replace function ${1:public}.${2:name}(${3:args})",
+    "returns ${4:void} language plpgsql",
+    "security ${5:invoker} set search_path = ''",
+    "as \\$\\$",
+    "declare",
+    "  $0",
+    "begin",
+    "end \\$\\$;",
+  ],
+
   cofs: [
     "create or replace function ${1:public}.${2:name}(${3:args})",
-    "returns ${4:void} language sql",
+    "returns ${4:void} language sql${5}",
     "security invoker set search_path = ''",
     "as \\$\\$ ${0:select} \\$\\$;",
   ],
@@ -48,6 +59,7 @@ window.__supabaseSqlSnippets = {
   ifex: ["if exists (select 1 from ${1}) then", "  $0", "end if;"],
 
   // --- grants & schemas ----------------------------------------------------
+  reva: ["revoke all on ${1:table} from ${2:public, anon, authenticated};"],
   revx: ["revoke execute on function ${1:name(args)} from public;"],
   grx: ["grant execute on function ${1:name(args)} to ${2:anon, authenticated, service_role};"],
   gru: ["grant usage on schema ${1:private} to ${2:anon, authenticated, service_role};"],
@@ -62,6 +74,13 @@ window.__supabaseSqlSnippets = {
   ups: [
     "insert into ${1:table} as s (${2:cols})",
     "values (${3})",
+    "on conflict (${4:cols})",
+    "do update set ${0};",
+  ],
+
+  upss: [
+    "insert into ${1:table} as s (${2:cols})",
+    "select ${3}",
     "on conflict (${4:cols})",
     "do update set ${0};",
   ],
