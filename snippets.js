@@ -104,6 +104,7 @@ window.__supabaseSqlSnippets = {
   sfw: ["select ${1:*} from ${2:table} where ${0};"],
   dfw: ["delete from ${1:table} where ${0};"],
   ii: ["insert into ${1:table} (${2:cols}) values (${0});"],
+  inx: ["insert into ${1:table} select ${2:values} where not exists (select from ${3:table});"],
   ij: ["inner join ${1:table} on ${0}"],
   lj: ["left join ${1:table} on ${0}"],
   gb: ["group by ${0}"],

@@ -102,6 +102,7 @@ edited together.
 | `sfw` | `select * from table where …;` |
 | `dfw` | `delete from table where …;` |
 | `ii` | `insert into table (cols) values (…);` |
+| `inx` | `insert into table select … where not exists (select from table);` (insert once, safe to re-run) |
 | `ij` | `inner join table on …` |
 | `lj` | `left join table on …` |
 | `gb` | `group by …` |

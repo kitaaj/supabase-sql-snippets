@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 — 2026-12-13
+
+- New generic snippet: `inx` (insert ... select ... where not exists: inserts a row only if the table has none yet, so a migration can re-run).
+
 ## 1.2.0 — 2026-12-13
 
 - Inside a snippet, Tab / Shift+Tab always move to the next / previous blank, even when the suggestion list is open (before, Tab accepted the suggestion and the cursor stayed in the first blank).
