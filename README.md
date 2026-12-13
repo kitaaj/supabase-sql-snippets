@@ -26,7 +26,7 @@ content scripts).
 | Key | Action |
 |---|---|
 | prefix + **Tab** | Expand the snippet |
-| **Tab** / **Shift+Tab** | Next / previous placeholder |
+| **Tab** / **Shift+Tab** | Next / previous placeholder (even while the suggestion list is open) |
 | type | Replace the selected placeholder |
 | **Esc** | Leave the snippet |
 
@@ -52,6 +52,7 @@ edited together.
 |---|---|
 | `doloop` | `do $$ declare f text; begin foreach f in array array[…] loop … end loop; end $$;` |
 | `exf` | `execute format('%I', …);` |
+| `iff` | `if found then … end if;` (one line) |
 | `ifex` | `if exists (select 1 from …) then … end if;` |
 
 ### Grants and schemas
@@ -84,6 +85,7 @@ edited together.
 | Prefix | Expands to |
 |---|---|
 | `ct` | `create table if not exists public.name ( id bigint generated always as identity primary key, … );` |
+| `ctn` | `create table if not exists public.name ( … );` (one line, no id column) |
 | `cti` | `create table public.name ( id bigint generated always as identity primary key, … );` |
 | `at` | `alter table table add column col type;` |
 | `pk` | `primary key` |
@@ -98,6 +100,7 @@ edited together.
 |---|---|
 | `sf` | `select * from table;` |
 | `sfw` | `select * from table where …;` |
+| `dfw` | `delete from table where …;` |
 | `ii` | `insert into table (cols) values (…);` |
 | `ij` | `inner join table on …` |
 | `lj` | `left join table on …` |

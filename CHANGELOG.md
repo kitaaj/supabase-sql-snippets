@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 — 2026-12-13
+
+- Inside a snippet, Tab / Shift+Tab always move to the next / previous blank, even when the suggestion list is open (before, Tab accepted the suggestion and the cursor stayed in the first blank).
+- New generic snippets: `ctn` (one-line create table, no id column), `iff` (one-line if ... then ... end if), `dfw` (delete ... where).
+
 ## 1.1.0 — 2026-12-13
 
 - One Command Z now undoes a whole expansion and brings the prefix back (the prefix is replaced in the same edit as the insert).

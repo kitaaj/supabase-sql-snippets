@@ -43,6 +43,8 @@ window.__supabaseSqlSnippets = {
 
   exf: ["execute format('${1:%I}', ${2});"],
 
+  iff: ["if ${1:found} then ${0} end if;"],
+
   ifex: ["if exists (select 1 from ${1}) then", "  $0", "end if;"],
 
   // --- grants & schemas ----------------------------------------------------
@@ -70,6 +72,7 @@ window.__supabaseSqlSnippets = {
     "  $0",
     ");",
   ],
+  ctn: ["create table if not exists ${1:public}.${2:name} (${0});"],
   cti: [
     "create table ${1:public}.${2:name} (",
     "  id ${3:bigint generated always as identity} primary key,",
@@ -99,6 +102,7 @@ window.__supabaseSqlSnippets = {
   ocn: ["on conflict do nothing"],
   sf: ["select ${1:*} from ${2:table};"],
   sfw: ["select ${1:*} from ${2:table} where ${0};"],
+  dfw: ["delete from ${1:table} where ${0};"],
   ii: ["insert into ${1:table} (${2:cols}) values (${0});"],
   ij: ["inner join ${1:table} on ${0}"],
   lj: ["left join ${1:table} on ${0}"],

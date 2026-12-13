@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Supabase SQL Snippets",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Personal SQL snippets for the Supabase SQL editor: type a prefix, press Tab.",
   "content_scripts": [
     {

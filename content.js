@@ -56,13 +56,27 @@
   window.addEventListener(
     "keydown",
     (e) => {
-      if (e.key !== "Tab" || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key !== "Tab" || e.altKey || e.ctrlKey || e.metaKey) return;
       if (!(e.target instanceof Element && e.target.closest(".monaco-editor"))) return;
 
       // No editor API: do nothing, so Tab keeps its normal meaning. (No clipboard
       // fallback: a "copied, press Command V" notice on screen reads as pasting.)
       const editor = focusedEditor();
       if (!editor) return;
+
+      // Inside a snippet, Tab / Shift+Tab always move between its blanks. Monaco would
+      // otherwise accept the open suggestion list instead (it opens while you type a
+      // name like "private"), and the cursor would never leave the first blank.
+      const ctrl = editor.getContribution("snippetController2");
+      if (ctrl && typeof ctrl.isInSnippet === "function" && ctrl.isInSnippet()) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        editor.trigger(TAG, "hideSuggestWidget", null);
+        if (e.shiftKey) ctrl.prev();
+        else ctrl.next();
+        return;
+      }
+      if (e.shiftKey) return;
 
       const prefix = prefixAt(editor);
       if (!prefix) return;
