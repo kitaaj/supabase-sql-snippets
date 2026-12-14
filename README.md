@@ -46,12 +46,14 @@ edited together.
 | `cofs` | `create or replace function public.name(args)` / `returns void language sql …` / `security invoker set search_path = ''` / `as $$ select $$;` |
 | `sdef` | `security definer set search_path = ''` |
 | `sinv` | `security invoker set search_path = ''` |
+| `afv` | `alter function public.name(args) stable;` (change volatility) |
 | `afsp` | `alter function public.name(args) set search_path = public, extensions, pg_temp;` |
 
 ### PL/pgSQL blocks
 | Prefix | Expands to |
 |---|---|
 | `doloop` | `do $$ declare f text; begin foreach f in array array[…] loop … end loop; end $$;` |
+| `dofor` | `do $$ declare r record; begin for r in select … loop … end loop; end $$;` (loop over a query) |
 | `exf` | `execute format('%I', …);` |
 | `iff` | `if found then … end if;` (one line) |
 | `ifex` | `if exists (select 1 from …) then … end if;` |
@@ -83,6 +85,8 @@ edited together.
 | `rls` | `alter table public.table enable row level security;` |
 | `pol` | `create policy "name" on public.table for select to anon, authenticated using (true);` |
 | `cidx` | `create index if not exists name on table (col);` |
+| `dix` | `drop index if exists public.name;` |
+| `apk` | `alter table table drop constraint if exists name, add constraint name primary key (col);` (re-runnable primary key) |
 
 ### Tables and keywords
 | Prefix | Expands to |

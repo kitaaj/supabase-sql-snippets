@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0 — 2026-12-14
+
+- New generic snippets: `dofor` (DO block looping over a query), `afv` (alter function volatility), `dix` (drop index if exists), `apk` (re-runnable primary key: drop constraint if exists, then add it).
+
 ## 1.5.0 — 2026-12-13
 
 - New generic snippets: `cofd` (plpgsql function with a declare block; the cursor ends in the declare block), `upss` (upsert from a select), `reva` (revoke all on a table from the API roles).

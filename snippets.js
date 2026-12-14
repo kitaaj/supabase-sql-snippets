@@ -41,12 +41,22 @@ window.__supabaseSqlSnippets = {
   sdef: ["security definer set search_path = ''"],
   sinv: ["security invoker set search_path = ''"],
 
+  afv: ["alter function ${1:public.name(args)} ${0:stable};"],
+
   afsp: ["alter function ${1:public.name(args)} set search_path = ${2:public, extensions, pg_temp};"],
 
   // --- plpgsql blocks ------------------------------------------------------
   doloop: [
     "do \\$\\$ declare ${1:f} ${2:text}; begin",
     "  foreach ${1:f} in array array[${3}] loop",
+    "    $0",
+    "  end loop;",
+    "end \\$\\$;",
+  ],
+
+  dofor: [
+    "do \\$\\$ declare ${1:r} ${2:record}; begin",
+    "  for ${1:r} in ${3:select} loop",
     "    $0",
     "  end loop;",
     "end \\$\\$;",
@@ -116,6 +126,8 @@ window.__supabaseSqlSnippets = {
     "using (${0:true});",
   ],
   cidx: ["create index if not exists ${1:name} on ${2:table} (${0:col});"],
+  dix: ["drop index if exists ${1:public.name};"],
+  apk: ["alter table ${1:table} drop constraint if exists ${2:name}, add constraint ${2:name} primary key (${0:col});"],
 
   // --- queries -------------------------------------------------------------
   cte: ["with ${1:x} as (", "  $0", ")"],
